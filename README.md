@@ -1,6 +1,4 @@
-Para atualizar o seu `README.md` mantendo exatamente a mesma estrutura limpa, clara e sem emojis que você já aprovou, basta adicionar o **notificacoes-service**, o terceiro banco (`notificacoes_db`), as novas variáveis de ambiente (`NOTIFICATION_URL` e `HTTP_TIMEOUT_MS`), os endpoints de notificações, os cenários de timeout (`504`) e resiliência, além da observabilidade via `x-correlation-id`.
 
-Abaixo está o texto completo atualizado, preservando intacto tudo o que não mudou nas partes anteriores:
 
 ```markdown
 # Projeto Integrador - Web Services IFMS
