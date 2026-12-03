@@ -1,7 +1,12 @@
 import { ReservaEstoqueResponse } from "../types/pedido.types.js";
 import { AppError } from "../errors/app.error.js";
+import { fetchComTimeout } from "../utils/http-client.js";
 
-export async function reservarEstoque(produtoId: number, quantidade: number): Promise<ReservaEstoqueResponse> {
+export async function reservarEstoque(
+  produtoId: number,
+  quantidade: number,
+  correlationId: string
+): Promise<ReservaEstoqueResponse> {
   const catalogUrl = process.env.CATALOG_URL;
 
   if (!catalogUrl) {
@@ -9,10 +14,11 @@ export async function reservarEstoque(produtoId: number, quantidade: number): Pr
   }
 
   try {
-    const resposta = await fetch(`${catalogUrl}/produtos/${produtoId}/reservas`, {
+    const resposta = await fetchComTimeout(`${catalogUrl}/produtos/${produtoId}/reservas`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "x-correlation-id": correlationId
       },
       body: JSON.stringify({ quantidade })
     });
@@ -28,10 +34,13 @@ export async function reservarEstoque(produtoId: number, quantidade: number): Pr
     }
 
     return dados as ReservaEstoqueResponse;
-  } catch (error) {
+  } catch (error: any) {
     if (error instanceof AppError) {
       throw error;
     }
-    throw new AppError("Catálogo indisponível", 502, "CATALOGO_INDISPONIVEL");
+    if (error?.name === "AbortError") {
+      throw new AppError("Serviço dependente demorou para responder", 504, "GATEWAY_TIMEOUT");
+    }
+    throw new AppError("Serviço dependente indisponível", 502, "BAD_GATEWAY");
   }
 }

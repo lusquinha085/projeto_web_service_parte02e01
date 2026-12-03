@@ -34,8 +34,21 @@ export class CatalogoController {
   async reservar(req: Request, res: Response) {
     const id = Number(req.params.id);
     const { quantidade } = req.body;
+    const correlationId = (req as any).correlationId || "sem-id";
 
     const resultado = await catalogoService.reservarEstoque(id, quantidade);
+
+    console.log(
+      JSON.stringify({
+        service: "catalogo",
+        correlationId,
+        action: "reservar_estoque",
+        produtoId: id,
+        quantidade,
+        status: resultado.status === 200 ? "sucesso" : "recusado"
+      })
+    );
+
     return res.status(resultado.status).json(resultado.data);
   }
 }

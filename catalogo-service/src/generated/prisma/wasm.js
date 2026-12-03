@@ -122,7 +122,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\lucas\\OneDrive\\Área de Trabalho\\projeto-webservices-final\\catalogo-service\\src\\generated\\prisma",
+      "value": "C:\\Users\\lucas\\OneDrive\\Área de Trabalho\\web_service_final\\projeto_web_service_parte02e01\\catalogo-service\\src\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -138,7 +138,7 @@ const config = {
     "previewFeatures": [
       "driverAdapters"
     ],
-    "sourceFilePath": "C:\\Users\\lucas\\OneDrive\\Área de Trabalho\\projeto-webservices-final\\catalogo-service\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\lucas\\OneDrive\\Área de Trabalho\\web_service_final\\projeto_web_service_parte02e01\\catalogo-service\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -152,7 +152,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {

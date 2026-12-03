@@ -16,6 +16,6 @@ model Pedido {
   precoUnitario     Decimal  @db.Decimal(10, 2)
   total             Decimal  @db.Decimal(10, 2)
   status            String   @default("CONFIRMADO")
-  notificacaoStatus String   @default("NAO_ENVIADA")
+  notificacaoStatus String   @default("pendente")
   criadoEm          DateTime @default(now())
 }

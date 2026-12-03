@@ -16,8 +16,15 @@ export class PedidosRepository {
         precoUnitario: dados.precoUnitario,
         total: dados.total,
         status: "CONFIRMADO",
-        notificacaoStatus: "NAO_ENVIADA"
+        notificacaoStatus: "pendente"
       }
+    });
+  }
+
+  async atualizarStatusNotificacao(id: number, notificacaoStatus: "enviada" | "pendente") {
+    return prisma.pedido.update({
+      where: { id },
+      data: { notificacaoStatus }
     });
   }
 
